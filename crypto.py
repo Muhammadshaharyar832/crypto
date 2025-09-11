@@ -1,15 +1,14 @@
-# ====================================================
+
 # Crypto Ambassador Console - Final Clean Python Version
-# ====================================================
 
 import streamlit as st
 import sqlite3
 import subprocess
 import os
 
-# -----------------------------
+
 # Database Setup
-# -----------------------------
+
 DB_FILE = "ambassador.db"
 
 def init_db():
@@ -35,15 +34,14 @@ def init_db():
 
 init_db()
 
-# -----------------------------
 # Sidebar
-# -----------------------------
+
 st.sidebar.title("Crypto Ambassador Console")
 menu = st.sidebar.radio("Menu", ["Clients", "Referrals", "Consultations", "Marketing Orders", "Reports", "Settings"])
 
-# -----------------------------
+
 # Clients Section
-# -----------------------------
+
 if menu == "Clients":
     st.header("Clients")
     conn = sqlite3.connect(DB_FILE)
@@ -73,9 +71,8 @@ if menu == "Clients":
     
     conn.close()
 
-# -----------------------------
+
 # Referrals Section
-# -----------------------------
 elif menu == "Referrals":
     st.header("Referrals")
     conn = sqlite3.connect(DB_FILE)
@@ -101,9 +98,9 @@ elif menu == "Referrals":
     
     conn.close()
 
-# -----------------------------
+
 # Consultations Section
-# -----------------------------
+
 elif menu == "Consultations":
     st.header("Consultations")
     st.info("You can conduct Zoom/office consultations here.")
@@ -122,25 +119,24 @@ elif menu == "Marketing Orders":
     cost = st.number_input("Total Cost ($)")
     st.button("Place Order")
 
-# -----------------------------
+
 # Reports Section
-# -----------------------------
 elif menu == "Reports":
     st.header("Reports")
     st.info("Export CSV reports")
     st.button("Export Clients CSV")
     st.button("Export Referrals CSV")
 
-# -----------------------------
+
 # Settings Section
-# -----------------------------
+
 elif menu == "Settings":
     st.header("Settings")
     st.info("Configure default paths and languages here.")
     
-    # -----------------------------
+    
     # Example: Running another Python script safely
-    # -----------------------------
+    
     st.subheader("Run Script")
     # Commented out VBA style line:
     # ' Open Change Log
@@ -160,3 +156,4 @@ elif menu == "Settings":
                 st.code(result.stderr)
         except Exception as e:
             st.error(f"Error running script: {str(e)}")
+
